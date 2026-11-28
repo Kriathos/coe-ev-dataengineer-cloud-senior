@@ -1,0 +1,25 @@
+tabla: prueba_ingesta.gold.resumen_diario_comercio
+descripcion: Resumen diario de pagos por comercio y moneda.
+granularidad: fecha + merchant_id + currency
+clave_primaria: [fecha, merchant_id, currency]
+columnas:
+  - nombre: fecha
+    tipo: date
+    descripcion: Fecha (UTC) del evento de pago.
+  - nombre: merchant_id
+    tipo: string
+  - nombre: currency
+    tipo: string
+  - nombre: monto_aprobado
+    tipo: decimal(18,2)
+    descripcion: Suma de amount de los pagos cuyo estado vigente es pago_aprobado.
+  - nombre: cantidad_aprobados
+    tipo: int
+    descripcion: Cantidad de pagos con estado vigente pago_aprobado.
+  - nombre: cantidad_rechazados
+    tipo: int
+    descripcion: Cantidad de pagos con estado vigente pago_rechazado.
+reglas:
+  - Cada combinación de clave primaria aparece una sola vez.
+  - Volver a ejecutar la transformación no cambia el resultado (idempotencia).
+  - Solo se incluyen registros válidos de silver.
