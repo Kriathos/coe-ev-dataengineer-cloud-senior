@@ -8,6 +8,7 @@ SCHEMA_GOLD = "gold"
 
 TABLA_BRONCE_A = f"{CATALOGO}.{SCHEMA_BRONCE}.hub_a_events"
 TABLA_BRONCE_B = f"{CATALOGO}.{SCHEMA_BRONCE}.hub_b_events"
+TABLA_TIPO_CAMBIO = f"{CATALOGO}.{SCHEMA_BRONCE}.tipo_cambio"
 TABLA_SILVER = f"{CATALOGO}.{SCHEMA_SILVER}.pagos_eventos"
 TABLA_CUARENTENA = f"{CATALOGO}.{SCHEMA_SILVER}.pagos_cuarentena"
 TABLA_GOLD = f"{CATALOGO}.{SCHEMA_GOLD}.resumen_diario_comercio"

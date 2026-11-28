@@ -19,6 +19,10 @@ Tu trabajo es construir:
 
 Ambos hubs usan el mismo payload. Ver [`contracts/hub_payload.schema.json`](contracts/hub_payload.schema.json).
 
+### Fuente de tipo de cambio
+
+Para dolarizar los montos en colones, se consume la API de tipos de cambio de Frankfurter (`https://api.frankfurter.dev/v2/rates`), con `base=CRC` y `quotes=USD`. No requiere key. Devuelve tasas de referencia diarias (no compra ni venta), y no publica tasas en fines de semana ni feriados. Los datos se guardan en `prueba_ingesta.raw_data.tipo_cambio`.
+
 En bronce, cada fila trae el JSON original en `payload_raw` y metadata de ingesta: `source_hub`, `partition`, `offset`, `ingested_at`.
 
 ## Reglas de negocio
@@ -30,6 +34,8 @@ En bronce, cada fila trae el JSON original en `payload_raw` y metadata de ingest
 5. `event_type` válido: `pago_creado`, `pago_aprobado`, `pago_rechazado`.
 6. Un evento que no cumpla alguna regla va a cuarentena con su motivo. No se descarta en silencio.
 7. En gold, `monto_aprobado` suma solo los eventos cuyo tipo final es `pago_aprobado`, usando la versión vigente de cada evento.
+8. `monto_usd` es el `amount` en USD. Los eventos en USD no cambian. Los eventos en CRC se multiplican por el tipo de cambio de la fecha del evento (UTC). Si esa fecha no tiene tasa (fin de semana o feriado), se usa la última tasa disponible anterior.
+9. En gold, `monto_aprobado_usd` es la suma de `monto_usd` de los pagos aprobados.
 
 ## Glosario
 
