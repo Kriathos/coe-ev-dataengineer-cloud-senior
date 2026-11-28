@@ -37,8 +37,21 @@ def bronce_muestra(spark):
         ("hub-a", 1, 5, _evento("e2", amount="-5.00")),
         ("hub-b", 2, 7, _evento("e3", currency="EUR")),
         ("hub-b", 2, 8, _evento("e4", event_type="pago_rechazado", merchant="M2")),
+        # Sábado: no hay tipo de cambio ese día, debe usarse el del viernes
+        ("hub-a", 0, 12, _evento("e5", amount="1000.00", ts="2026-11-28T10:00:00Z")),
     ]
     return (
         spark.createDataFrame(filas, ["source_hub", "partition", "offset", "payload_raw"])
         .withColumn("ingested_at", F.current_timestamp())
+    )
+
+
+@pytest.fixture
+def tipos_muestra(spark):
+    """Tipos de cambio sintéticos CRC -> USD. Solo hay tasa para viernes 27 y martes 24.
+    Los valores son ficticios."""
+    return (
+        spark.createDataFrame([("2026-11-27", 0.0020), ("2026-11-24", 0.0021)],
+                              ["fecha", "tipo_cambio"])
+        .withColumn("fecha", F.to_date("fecha"))
     )

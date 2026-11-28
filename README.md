@@ -16,7 +16,8 @@ Tenés **60 minutos** para construir la capa **silver** y **gold** a partir de l
 ## Entregables
 
 1. `src/transformaciones.py`: completar las funciones marcadas con `TODO`.
-2. `notebooks/02_silver.py` y `notebooks/03_gold.py`: ejecutar y escribir las tablas.
+2. `notebooks/01b_tipo_cambio.py`: consumir la API de tipo de cambio de Frankfurter y guardar la tabla de tasas.
+3. `notebooks/02_silver.py` y `notebooks/03_gold.py`: ejecutar y escribir las tablas, incluyendo `monto_aprobado_usd`.
 3. `notebooks/04_diseno.md`: diseño de ingesta con ADF, capa de consumo y decisiones.
 4. Un párrafo sobre lo que dejaste fuera a propósito y por qué.
 
